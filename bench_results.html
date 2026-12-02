@@ -33,6 +33,10 @@
   .pill.vllm { background: #2b5f3a; color: #bfffd9; }
   .pill.freetoken { background: #3a5f2b; color: #dcffd0; }
   .pill.cloud { background: #5f2b3a; color: #ffd0dc; }
+  .st-run { color: #7dffb0; font-weight: 600; }
+  .st-idle { color: #ffd257; font-weight: 600; }
+  .st-down { color: #ff7d7d; font-weight: 600; }
+  td.models { font-size: 12px; color: #cfd6e4; max-width: 480px; }
   .host { color: #9aa4bd; }
   .legend { color: #8b93a7; font-size: .82rem; margin: .5rem 0 1.5rem; }
   .legend span { margin-right: 1rem; }
@@ -108,6 +112,39 @@
 </table>
 <div class="note">Cloud mercury-3 is the reference: ~0.3–0.5 s/task, all 5 passed, runs on the provider's GPUs (no local VRAM cost). Local Windows options: hermes3:8b is closest to mercury-3 on speed for short tasks (0.1–0.7 s) and passes all 5 once warm; qwen3:4b is the fastest purely-local token pump (~157 TPS) but only 4/5 — its summarize task overruns the 400-token cap; qwen3:8b passes all 5 but is 3–10× slower than hermes3:8b on light tasks. For agent-style Hermes workloads, hermes3:8b is the recommended Windows fallback; qwen3:4b for raw speed when output structure is forgiving.</div>
 
+<h2>Local model endpoints — live status (probed 2026-12-02 15:05 UTC)</h2>
+<div class="legend"><span>● green = listening, serving models</span><span>○ yellow = up, no model resident</span><span>✗ red = not listening</span></div>
+<table id="endpoints">
+  <thead><tr>
+    <th>Host</th><th>Engine</th><th>Base URL (OpenAI-compatible)</th><th>Status</th><th>Models</th>
+  </tr></thead>
+  <tbody><tr><td>Windows</td><td>Ollama</td><td><code>http://127.0.0.1:11434/v1</code></td><td><span class='st-run'>● running — serving</span></td><td class='models'>20 models: gpt-oss:120b-cloud, hermes3:8b, qwen3:4b, qwen3:8b, qwen2.5-coder:7b, deepseek-coder-v2:16b, qwen3-vl:4b/8b, llama3.2-vision:11b, granite3.3:8b, command-r7b, gemma3:4b, qwen2.5:3b, llama3.2:1b/3b, qwen2.5vl:3b, bge-m3, mxbai-embed-large, nomic-embed-text</td></tr>
+<tr><td>Windows</td><td>FreeToken (WSL2)</td><td><code>http://127.0.0.1:1919/v1</code></td><td><span class='st-run'>● running — serving</span></td><td class='models'>gpt-oss-20b-MXFP4.gguf (131k ctx)</td></tr>
+<tr><td>Windows</td><td>FreeLLMAPI router</td><td><code>http://127.0.0.1:4000/v1</code></td><td><span class='st-run'>● running — serving</span></td><td class='models'>21 aliases: ULTRA_FREE_CLOUD(_FAST), ULTRA_FREE_NVIDIA, ULTRA_FREE_TOOLS, ULTRA_FREE_CLOUD_TOOLS, free/paid-mode(+fast/large/tools), hybrid-model(+large), subq-savant-direct, deepseek-chat-direct, OLLAMA_CLOUD_GEMMA4_31B, OLLAMA_CLOUD_MINIMAX_M3, G4F_FREE, OPENROUTER_ERNIE_FREE, mercury-direct</td></tr>
+<tr><td>Windows</td><td>FreeLLMAPI router (legacy)</td><td><code>http://127.0.0.1:4001/v1</code></td><td><span class='st-run'>● running — serving</span></td><td class='models'>38 aliases: ULTRA_FREE_LOCAL_* (chat/code/fast/multi/batch/2rotate), ULTRA_PAID_MODE(+fast/large), ULTRA_FREE_CLOUD(+TOOLS/LARGE), ULTRA_HYBRID_MODEL(+large), ULTRA_FREE_KILO/GEMINI/OPENROUTER, ULTRA_ALL_DAY_LONG_KILO_1/2/3, legacy ZZZ_BAD_*</td></tr>
+<tr><td>Windows</td><td>Strata</td><td><code>http://127.0.0.1:8102/v1</code></td><td><span class='st-idle'>○ up — no model resident</span></td><td class='models'>engine up, 0 models resident (no bench model loaded)</td></tr>
+<tr><td>Linux (gx10)</td><td>Strata</td><td><code>http://192.168.2.52:8101/v1</code></td><td><span class='st-run'>● running — serving</span></td><td class='models'>qwen3.8-flash-next-iq3_s (32k ctx, loaded)</td></tr>
+<tr><td>Linux (gx10)</td><td>Ollama</td><td><code>http://192.168.2.52:11434/v1</code></td><td><span class='st-run'>● running — serving</span></td><td class='models'>13 models: qwen3-coder:30b, gpt-oss:20b, qwen2.5vl:7b, gemma4:31b-cloud, qwen3.5:35b-a3b, qwen3:30b-a3b, minimax-m3:cloud, qwen2.5:7b/3b/14b, qwen2.5-coder:14b, llama3.2:3b, nomic-embed-text</td></tr>
+<tr><td>Linux (gx10)</td><td>FreeLLMAPI router</td><td><code>http://192.168.2.52:4000/v1</code></td><td><span class='st-run'>● running — serving</span></td><td class='models'>21 aliases (same set as Windows :4000)</td></tr>
+<tr><td>Linux (gx10)</td><td>FreeLLMAPI router (legacy)</td><td><code>http://192.168.2.52:4001/v1</code></td><td><span class='st-run'>● running — serving</span></td><td class='models'>38 aliases (same set as Windows :4001)</td></tr></tbody>
+</table>
+<div class="note">Ports 4000/4001 are the local FreeLLMAPI router (free/paid/hybrid mode aliases, incl. mercury-direct);
+ not vLLM — no vLLM endpoint was listening on either host at probe time. Windows Strata (8102) was up but had no
+ model resident (0 models listed), so it shows as yellow. Base URLs are the /v1 forms Zoo Code / OpenAI-compatible
+ clients should use.</div>
+
+<h2>Linux vs Windows assessment — same model families on both hosts</h2>
+<div class="verdict">
+  <ul>
+    <li><b>Strata IQ3_S (qwen3.8-flash-next-iq3_s):</b> Linux 88.5 TPS / mermaid 6/6 — best Strata speed+reliability combo. No Windows IQ3_S bench; Windows IQ3_XXS (same family, bigger quant) is 29.2 TPS / 6/6. <b>Linux wins.</b></li>
+    <li><b>Strata Swift IQ2_XS:</b> Linux 88.6 TPS / 6/6 vs Windows 56.1 TPS / 6/6 — same reliability, Linux ~58% faster. <b>Linux wins.</b></li>
+    <li><b>Strata Gyro-S:</b> Linux 79.9 TPS / 6/6 vs Windows 54.3 TPS / 6/6 — Linux ~47% faster, equal reliability. <b>Linux wins.</b></li>
+    <li><b>FreeToken gpt-oss-20b-MXFP4 (Windows/WSL2):</b> 114.4 TPS on cache-friendly prompts / 6/6 mermaid, but sustained general decode falls to ~17–24 TPS (MoE cache thrash). Windows-only; no Linux FreeToken bench. <b>Windows option; treat ~114 TPS as best-case.</b></li>
+    <li><b>Ollama:</b> Windows 20 models vs Linux 13 models. The Windows ollama (127.0.0.1:11434) hosts the fastest token pump (qwen3:4b 158.3 TPS, hermes3:8b 112.4, qwen3:8b 96.6) but with lower mermaid pass rates (3–4/6); Linux ollama (192.168.2.52:11434) hosts bigger models (qwen3-coder:30b, qwen3.5:35b-a3b, gemma4:31b-cloud, gpt-oss:20b) — good for heavy local work, unbenched here. <b>Windows faster per-token; Linux has the bigger models.</b></li>
+    <li><b>Overall:</b> Linux (gx10) is the speed/reliability home for Strata quants and hosts the heavier Ollama models; Windows is best for the fastest small-model chat (qwen3:4b / hermes3:8b) and for FreeToken's gpt-oss on the RTX 5070.</li>
+  </ul>
+</div>
+
 <h2>Verdict — is Strata worth it?</h2>
 <div class="verdict">
   <ul><li>On <b>Linux</b>, Strata IQ3_S is the overall winner: fastest (79.9 TPS, vs vLLM Qwen36 76.5 TPS) <i>and</i> top mermaid solver (6/6, 1.0 mean attempts). It beats the qwen3-coder:30b baseline on both axes.</li>
@@ -134,7 +171,8 @@
 
 <h2>Change log</h2>
 <div class="note" style="max-width:880px">
-  <ul style="margin:.2rem 0;padding-left:1.2rem"><li><b>2026-12-02 09:15 UTC</b> — Added FreeToken (FlashML) Windows bench: gpt-oss-20b-MXFP4 on RTX 5070 via WSL2 — 114.4 TPS (cache-friendly prompt), mermaid 6/6 (1.17). Sustained general decode collapses to ~17–24 TPS (MoE slot-cache thrash: 613 slots vs 768 expert-instances; 12.1GB model on 12.2GB GPU). Added Windows-Hermes example-task table (mercury-3 vs hermes3:8b / qwen3:4b / qwen3:8b).</li>
+  <ul style="margin:.2rem 0;padding-left:1.2rem"><li><b>2026-12-02 15:05 UTC</b> — Added Live Endpoints table (both hosts, probed): Windows Ollama 11434, FreeToken 1919, FreeLLMAPI router 4000/4001, Strata 8102 (idle); Linux gx10 Strata 8101 (IQ3_S loaded), Ollama 11434, router 4000/4001. Added Linux-vs-Windows assessment for Strata quants / FreeToken / Ollama.</li>
+<li><b>2026-12-02 09:15 UTC</b> — Added FreeToken (FlashML) Windows bench: gpt-oss-20b-MXFP4 on RTX 5070 via WSL2 — 114.4 TPS (cache-friendly prompt), mermaid 6/6 (1.17). Sustained general decode collapses to ~17–24 TPS (MoE slot-cache thrash: 613 slots vs 768 expert-instances; 12.1GB model on 12.2GB GPU). Added Windows-Hermes example-task table (mercury-3 vs hermes3:8b / qwen3:4b / qwen3:8b).</li>
 <li><b>2026-12-02 07:43 UTC</b> — Added Linux (gx10) benches: Swift IQ2_XS (88.6 TPS, mermaid 6/6) and Gyro-S (79.9 TPS, mermaid 6/6).</li>
 <li><b>2026-12-02 07:20 UTC</b> — Added Windows IQ3_XXS bench: 29.2 TPS, mermaid 6/6 (1.0 attempts) — ISTA-DASLab-recommended rung, launch retried after file-write race fix.</li>
 <li><b>2026-12-02 06:50 UTC</b> — Added Windows benches: Swift IQ2_XS (56.1 TPS, mermaid 6/6) and Gyro-S (54.3 TPS, mermaid 6/6).</li>
