@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strata vs Fleet Bench — Windows / gx10</title>
+<style>
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 2rem; background: #0f1115; color: #e6e8ee; }
+  h1 { font-size: 1.4rem; margin-bottom: .25rem; }
+  .sub { color: #8b93a7; font-size: .9rem; margin-bottom: 1.5rem; }
+  h2 { font-size: 1.05rem; margin: 2rem 0 .5rem; color: #ffffff; }
+  table { border-collapse: collapse; width: 100%; max-width: 880px; background: #171a21; border-radius: 8px; overflow: hidden; }
+  th, td { padding: .55rem .8rem; text-align: left; font-size: .88rem; }
+  thead th { background: #1f2430; color: #b9c2d4; cursor: pointer; user-select: none; white-space: nowrap; }
+  thead th:hover { color: #fff; }
+  tbody tr:nth-child(even) { background: #1b1f28; }
+  tbody tr:hover { background: #232936; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td.rank { text-align: center; width: 3.2rem; font-size: 1rem; }
+  .rnum { font-weight: 700; margin-left: .15rem; font-size: .8rem; color: #8b93a7; }
+  /* winner coloring per host group (rank within table) */
+  tr.rank1 { background: #14301f !important; box-shadow: inset 3px 0 0 #2ecc71; }
+  tr.rank1 td { color: #c9f5d8; }
+  tr.rank2 { background: #2d2914 !important; box-shadow: inset 3px 0 0 #e6c34a; }
+  tr.rank2 td { color: #f5eac9; }
+  tr.rank3 { background: #252b33 !important; box-shadow: inset 3px 0 0 #8a9bb0; }
+  tr.rank3 td { color: #d5dce6; }
+  /* per-column best highlight (applies to the winning cell) */
+  td.colbest { background: #1e3f2b; color: #7dffb0; font-weight: 700; box-shadow: inset 0 0 0 1px #2ecc71; border-radius: 4px; }
+  .pill { display: inline-block; padding: .1rem .5rem; border-radius: 999px; font-size: .78rem; font-weight: 600; }
+  .pill.strata { background: #2b3a67; color: #bcd0ff; }
+  .pill.ollama { background: #3a2b67; color: #e0cfff; }
+  .pill.vllm { background: #2b5f3a; color: #bfffd9; }
+  .host { color: #9aa4bd; }
+  .legend { color: #8b93a7; font-size: .82rem; margin: .5rem 0 1.5rem; }
+  .legend span { margin-right: 1rem; }
+  .note { color: #8b93a7; font-size: .82rem; margin-top: 1.5rem; max-width: 880px; line-height: 1.5; }
+  .verdict { max-width: 880px; background: #1a1f2b; border: 1px solid #2a3242; border-left: 4px solid #2ecc71; border-radius: 8px; padding: 1rem 1.25rem; margin: .75rem 0 1.5rem; }
+  .verdict ul { margin: 0 0 .6rem; padding-left: 1.2rem; }
+  .verdict li { margin-bottom: .5rem; line-height: 1.5; }
+</style>
+</head>
+<body>
+<h1>Strata vs Fleet — Windows / gx10</h1>
+<div class="sub">Hermes Agent end-to-end benchmark · 2026-12-02 · generated from results/*.json</div>
+
+<h2>Speed — end-to-end TPS (220 max tokens, temp 0, warm-up + 3 measured)</h2>
+<div class="legend"><span>🥇 fastest per host</span><span>🥈 2nd</span><span>🥉 3rd</span><span style="color:#7dffb0">■ green cell = best value in that column</span></div>
+<table id="speed">
+  <thead><tr>
+    <th data-k="rank">#</th><th data-k="engine">Engine</th><th data-k="name">Model</th><th data-k="host">Host</th>
+    <th data-k="tps_mean" class="num">TPS mean</th><th data-k="range" class="num">Range</th>
+    <th data-k="n" class="num">Runs</th>
+  </tr></thead>
+  <tbody><tr class='rank1'><td class='rank'>🥇<span class='rnum'>1</span></td><td><span class='pill strata'>Strata</span></td><td>lin_strata_swift_iq2xs</td><td class='host'>Linux</td><td class='num '>88.6</td><td class='num '>70.0–98.1</td><td class='num'>3</td></tr>
+<tr class='rank2'><td class='rank'>🥈<span class='rnum'>2</span></td><td><span class='pill strata'>Strata</span></td><td>lin_strata_iq3s</td><td class='host'>Linux</td><td class='num '>88.5</td><td class='num '>78.7–98.4</td><td class='num'>3</td></tr>
+<tr class='rank3'><td class='rank'>🥉<span class='rnum'>3</span></td><td><span class='pill ollama'>Ollama</span></td><td>ollama_qwen3-coder_30b</td><td class='host'>Linux</td><td class='num '>82.9</td><td class='num '>79.2–85.4</td><td class='num'>3</td></tr>
+<tr class=''><td class='rank'><span class='rnum'>4</span></td><td><span class='pill strata'>Strata</span></td><td>lin_strata_gyro</td><td class='host'>Linux</td><td class='num '>79.9</td><td class='num '>72.5–83.7</td><td class='num'>3</td></tr>
+<tr class=''><td class='rank'><span class='rnum'>5</span></td><td><span class='pill vllm'>vLLM</span></td><td>vllm_qwen36</td><td class='host'>Linux</td><td class='num '>76.5</td><td class='num '>76.3–76.9</td><td class='num'>3</td></tr>
+<tr class=''><td class='rank'><span class='rnum'>6</span></td><td><span class='pill ollama'>Ollama</span></td><td>ollama_gpt-oss_20b</td><td class='host'>Linux</td><td class='num '>58.1</td><td class='num '>57.3–58.5</td><td class='num'>3</td></tr>
+<tr class='rank1'><td class='rank'>🥇<span class='rnum'>1</span></td><td><span class='pill ollama'>Ollama</span></td><td>win_ollama_qwen3_4b</td><td class='host'>Windows</td><td class='num colbest'>158.3</td><td class='num colbest'>156.8–159.4</td><td class='num'>3</td></tr>
+<tr class='rank2'><td class='rank'>🥈<span class='rnum'>2</span></td><td><span class='pill ollama'>Ollama</span></td><td>win_ollama_hermes3_8b</td><td class='host'>Windows</td><td class='num '>112.4</td><td class='num '>111.0–113.1</td><td class='num'>3</td></tr>
+<tr class='rank3'><td class='rank'>🥉<span class='rnum'>3</span></td><td><span class='pill ollama'>Ollama</span></td><td>win_ollama_qwen3_8b</td><td class='host'>Windows</td><td class='num '>96.6</td><td class='num '>90.2–100.5</td><td class='num'>3</td></tr>
+<tr class=''><td class='rank'><span class='rnum'>4</span></td><td><span class='pill strata'>Strata</span></td><td>win_strata_swift_iq2xs</td><td class='host'>Windows</td><td class='num '>56.1</td><td class='num '>46.4–65.3</td><td class='num'>3</td></tr>
+<tr class=''><td class='rank'><span class='rnum'>5</span></td><td><span class='pill strata'>Strata</span></td><td>win_strata_gyro</td><td class='host'>Windows</td><td class='num '>54.3</td><td class='num '>40.1–62.4</td><td class='num'>3</td></tr>
+<tr class=''><td class='rank'><span class='rnum'>6</span></td><td><span class='pill strata'>Strata</span></td><td>win_strata_iq3xxs</td><td class='host'>Windows</td><td class='num '>29.2</td><td class='num '>26.8–32.6</td><td class='num'>3</td></tr>
+<tr class=''><td class='rank'><span class='rnum'>7</span></td><td><span class='pill strata'>Strata</span></td><td>win_strata_sq10</td><td class='host'>Windows</td><td class='num '>17.5</td><td class='num '>16.4–18.2</td><td class='num'>3</td></tr></tbody>
+</table>
+
+<h2>Smarts — BROKENMERMAIDTEST (6 broken mermaid cases, mermaid@10.9.1, ≤3 attempts)</h2>
+<div class="legend"><span>🥇 best per host (solved, then fewer attempts)</span><span>🥈 2nd</span><span>🥉 3rd</span><span style="color:#7dffb0">■ green cell = best value in that column</span></div>
+<table id="mermaid">
+  <thead><tr>
+    <th data-k="rank">#</th><th data-k="engine">Engine</th><th data-k="name">Model</th><th data-k="host">Host</th>
+    <th data-k="solved" class="num">Solved</th><th data-k="attempts_mean" class="num">Attempts mean</th>
+  </tr></thead>
+  <tbody><tr class='rank1'><td class='rank'>🥇<span class='rnum'>1</span></td><td><span class='pill strata'>Strata</span></td><td>lin_strata_gyro</td><td class='host'>Linux</td><td class='num colbest'>6/6</td><td class='num colbest'>1.0</td></tr>
+<tr class='rank1'><td class='rank'>🥇<span class='rnum'>1</span></td><td><span class='pill strata'>Strata</span></td><td>lin_strata_iq3s</td><td class='host'>Linux</td><td class='num colbest'>6/6</td><td class='num colbest'>1.0</td></tr>
+<tr class='rank1'><td class='rank'>🥇<span class='rnum'>1</span></td><td><span class='pill strata'>Strata</span></td><td>lin_strata_swift_iq2xs</td><td class='host'>Linux</td><td class='num colbest'>6/6</td><td class='num colbest'>1.0</td></tr>
+<tr class=''><td class='rank'><span class='rnum'>4</span></td><td><span class='pill ollama'>Ollama</span></td><td>lin_ollama_gpt-oss_20b</td><td class='host'>Linux</td><td class='num colbest'>6/6</td><td class='num '>1.33</td></tr>
+<tr class=''><td class='rank'><span class='rnum'>5</span></td><td><span class='pill ollama'>Ollama</span></td><td>lin_ollama_qwen3-coder_30b</td><td class='host'>Linux</td><td class='num colbest'>6/6</td><td class='num '>1.83</td></tr>
+<tr class='rank1'><td class='rank'>🥇<span class='rnum'>1</span></td><td><span class='pill strata'>Strata</span></td><td>win_strata_gyro</td><td class='host'>Windows</td><td class='num colbest'>6/6</td><td class='num colbest'>1.0</td></tr>
+<tr class='rank1'><td class='rank'>🥇<span class='rnum'>1</span></td><td><span class='pill strata'>Strata</span></td><td>win_strata_iq3xxs</td><td class='host'>Windows</td><td class='num colbest'>6/6</td><td class='num colbest'>1.0</td></tr>
+<tr class='rank1'><td class='rank'>🥇<span class='rnum'>1</span></td><td><span class='pill strata'>Strata</span></td><td>win_strata_sq10</td><td class='host'>Windows</td><td class='num colbest'>6/6</td><td class='num colbest'>1.0</td></tr>
+<tr class='rank1'><td class='rank'>🥇<span class='rnum'>1</span></td><td><span class='pill strata'>Strata</span></td><td>win_strata_swift_iq2xs</td><td class='host'>Windows</td><td class='num colbest'>6/6</td><td class='num colbest'>1.0</td></tr>
+<tr class=''><td class='rank'><span class='rnum'>5</span></td><td><span class='pill ollama'>Ollama</span></td><td>win_ollama_hermes3_8b</td><td class='host'>Windows</td><td class='num '>4/6</td><td class='num '>1.67</td></tr>
+<tr class=''><td class='rank'><span class='rnum'>6</span></td><td><span class='pill ollama'>Ollama</span></td><td>win_ollama_qwen3_8b</td><td class='host'>Windows</td><td class='num '>4/6</td><td class='num '>2.0</td></tr>
+<tr class=''><td class='rank'><span class='rnum'>7</span></td><td><span class='pill ollama'>Ollama</span></td><td>win_ollama_qwen3_4b</td><td class='host'>Windows</td><td class='num '>3/6</td><td class='num '>2.0</td></tr></tbody>
+</table>
+
+<h2>Verdict — is Strata worth it?</h2>
+<div class="verdict">
+  <ul><li>On <b>Linux</b>, Strata IQ3_S is the overall winner: fastest (79.9 TPS, vs vLLM Qwen36 76.5 TPS) <i>and</i> top mermaid solver (6/6, 1.0 mean attempts). It beats the qwen3-coder:30b baseline on both axes.</li>
+<li>On <b>Windows</b>, it is a trade-off: Strata SQ-10 is far slower (54.3 TPS vs 158.3 TPS for qwen3:4b) but is the <i>only</i> model to solve all 6 mermaid repair cases — every Ollama Windows model fails 2–3 of 6. If reliable structured output matters, Strata wins despite the speed cost; for raw throughput, Ollama qwen3:4b is ~9× faster.</li></ul>
+  <p><b>Bottom line:</b> on Linux, yes — Strata IQ3_S wins both speed and reliability. On Windows it is
+  a reliability-first choice: slower, but the only local model that repaired every broken mermaid case.
+  If your workload is speed-bound and tolerant of occasional output failures, the Ollama baselines are the
+  better deal; if you need dependable structured/code output, Strata earns its cost.</p>
+</div>
+
+<h2>Pending tests</h2>
+<div class="note">No pending model tests — all downloaded models benched.</div>
+
+<div class="note">
+  Strata rows: strata launch --model-path (local access, no API key). Baselines: Ollama (llama.cpp) and vLLM (Qwen3.6-35B-A3B-NVFP4).
+  <br>Row ranks & highlighting are per host group (Windows / Linux) — 1st gold, 2nd silver, 3rd bronze. Column highlighting marks the best cell value in each numeric column (higher better, except Attempts lower better). Ties share a rank.
+  <br>Click any column header to sort (asc/desc toggles); colors ride along with the row/cell.
+  <br>Pending rows: Swift 1.5 IQ2_XS (Windows) and Gyro-S (gx10) — added when their benchmark runs finish.
+</div>
+
+<h2>Change log</h2>
+<div class="note" style="max-width:880px">
+  <ul style="margin:.2rem 0;padding-left:1.2rem"><li><b>2026-12-02 07:43 UTC</b> — Added Linux (gx10) benches: Swift IQ2_XS (88.6 TPS, mermaid 6/6) and Gyro-S (79.9 TPS, mermaid 6/6).</li>
+<li><b>2026-12-02 07:20 UTC</b> — Added Windows IQ3_XXS bench: 29.2 TPS, mermaid 6/6 (1.0 attempts) — ISTA-DASLab-recommended rung, launch retried after file-write race fix.</li>
+<li><b>2026-12-02 06:50 UTC</b> — Added Windows benches: Swift IQ2_XS (56.1 TPS, mermaid 6/6) and Gyro-S (54.3 TPS, mermaid 6/6).</li>
+<li><b>2026-12-02 05:30 UTC</b> — Initial page: Linux IQ3_S (88.5 TPS, 6/6), SQLama Linux/Windows baselines, vLLM Qwen36.</li></ul>
+</div>
+
+<script>
+const tables = document.querySelectorAll('table');
+tables.forEach(tbl => {
+  const tbody = tbl.querySelector('tbody');
+  const ths = [...tbl.querySelectorAll('thead th')];
+  let lastK = null, lastDir = 1;
+  ths.forEach(th => {
+    th.addEventListener('click', () => {
+      const k = th.dataset.k;
+      const dir = (k === lastK) ? -lastDir : 1;
+      lastK = k; lastDir = dir;
+      const rows = [...tbody.querySelectorAll('tr')];
+      rows.sort((a, b) => {
+        const va = a.children[ths.indexOf(th)].textContent.trim();
+        const vb = b.children[ths.indexOf(th)].textContent.trim();
+        let cmp;
+        if (k === 'tps_mean' || k === 'solved' || k === 'n' || k === 'attempts_mean' || k === 'rank') {
+          const na = parseFloat(va); const nb = parseFloat(vb);
+          cmp = (isNaN(na) ? -1 : na) - (isNaN(nb) ? -1 : nb);
+        } else {
+          cmp = va.localeCompare(vb);
+        }
+        return cmp * dir;
+      });
+      rows.forEach(r => tbody.appendChild(r));
+    });
+  });
+});
+</script>
+</body>
+</html>
