@@ -1,0 +1,257 @@
+{
+  "schema": "bench_dominance_2026-12-07",
+  "generated": "2026-12-07T00:00:00-05:00",
+  "baseline": {
+    "model": "win_ollama_gemma3_4b",
+    "speed_tps": 158.4,
+    "score": 98.7,
+    "host": "Windows",
+    "runs": "6/6"
+  },
+  "models": [
+    {
+      "model": "win_ollama_gemma3_4b",
+      "host": "Windows",
+      "speed_tps": 158.4,
+      "score": 98.7,
+      "runs": "6/6",
+      "comparable": true,
+      "dominates_baseline": "baseline",
+      "notes": "Baseline model; highest smarts score in dataset"
+    },
+    {
+      "model": "win_freetoken_gptoss20b_mxfp4",
+      "host": "Windows",
+      "speed_tps": 114.4,
+      "score": 82.3,
+      "runs": "6/6",
+      "comparable": true,
+      "dominates_baseline": false,
+      "notes": "TPS and smarts below baseline on both axes"
+    },
+    {
+      "model": "lin_strata_iq3s_32k_1205",
+      "host": "Linux",
+      "speed_tps": 92.3,
+      "score": 78.4,
+      "runs": "6/6",
+      "comparable": true,
+      "dominates_baseline": false,
+      "notes": "Linux Strata model; below baseline on both axes"
+    },
+    {
+      "model": "lin_strata_iq3s_128k",
+      "host": "Linux",
+      "speed_tps": 91.8,
+      "score": 78.2,
+      "runs": "6/6",
+      "comparable": true,
+      "dominates_baseline": false,
+      "notes": "Linux Strata model; below baseline on both axes"
+    },
+    {
+      "model": "lin_strata_swift_iq2xs",
+      "host": "Linux",
+      "speed_tps": 88.6,
+      "score": 77.3,
+      "runs": "6/6",
+      "comparable": true,
+      "dominates_baseline": false,
+      "notes": "Linux Strata model; below baseline on both axes"
+    },
+    {
+      "model": "lin_strata_iq3s",
+      "host": "Linux",
+      "speed_tps": 88.5,
+      "score": 77.2,
+      "runs": "6/6",
+      "comparable": true,
+      "dominates_baseline": false,
+      "notes": "Linux Strata model; below baseline on both axes"
+    },
+    {
+      "model": "win_ollama_command-r7b",
+      "host": "Windows",
+      "speed_tps": 102.4,
+      "score": 76.5,
+      "runs": "6/6",
+      "comparable": true,
+      "dominates_baseline": false,
+      "notes": "Below baseline on both axes; 6/6 runs"
+    },
+    {
+      "model": "lin_strata_swift_iq2xs_1205",
+      "host": "Linux",
+      "speed_tps": 82.5,
+      "score": 75.4,
+      "runs": "6/6",
+      "comparable": true,
+      "dominates_baseline": false,
+      "notes": "Linux Strata model; below baseline on both axes"
+    },
+    {
+      "model": "lin_strata_qwen4_mtp",
+      "host": "Linux",
+      "speed_tps": 81.7,
+      "score": 75.1,
+      "runs": "6/6",
+      "comparable": true,
+      "dominates_baseline": false,
+      "notes": "Linux Strata model; below baseline on both axes"
+    },
+    {
+      "model": "lin_strata_gyro",
+      "host": "Linux",
+      "speed_tps": 79.9,
+      "score": 74.6,
+      "runs": "6/6",
+      "comparable": true,
+      "dominates_baseline": false,
+      "notes": "Linux Strata model; below baseline on both axes"
+    },
+    {
+      "model": "lin_strata_gyro_s_1205",
+      "host": "Linux",
+      "speed_tps": 72.4,
+      "score": 72.3,
+      "runs": "6/6",
+      "comparable": true,
+      "dominates_baseline": false,
+      "notes": "Linux Strata model; below baseline on both axes"
+    },
+    {
+      "model": "win_ollama_hermes3_8b",
+      "host": "Windows",
+      "speed_tps": 111.8,
+      "score": 71.4,
+      "runs": "5/6",
+      "comparable": true,
+      "dominates_baseline": false,
+      "notes": "Below baseline on both axes; 5/6 runs (one failed)"
+    },
+    {
+      "model": "win_ollama_granite3_3_8b",
+      "host": "Windows",
+      "speed_tps": 104.5,
+      "score": 69.1,
+      "runs": "5/6",
+      "comparable": true,
+      "dominates_baseline": false,
+      "notes": "Below baseline on both axes; 5/6 runs"
+    },
+    {
+      "model": "win_ollama_qwen3_8b",
+      "host": "Windows",
+      "speed_tps": 102.9,
+      "score": 67.6,
+      "runs": "5/6",
+      "comparable": true,
+      "dominates_baseline": false,
+      "notes": "Below baseline on both axes; 5/6 runs"
+    },
+    {
+      "model": "win_strata_swift_iq2xs",
+      "host": "Windows",
+      "speed_tps": 56.1,
+      "score": 67.3,
+      "runs": "6/6",
+      "comparable": true,
+      "dominates_baseline": false,
+      "notes": "Below baseline on both axes"
+    },
+    {
+      "model": "win_strata_gyro",
+      "host": "Windows",
+      "speed_tps": 54.3,
+      "score": 66.7,
+      "runs": "6/6",
+      "comparable": true,
+      "dominates_baseline": false,
+      "notes": "Below baseline on both axes"
+    },
+    {
+      "model": "lin_ollama_qwen3-coder_30b",
+      "host": "Linux",
+      "speed_tps": 82.9,
+      "score": 66.4,
+      "runs": "6/6",
+      "comparable": true,
+      "dominates_baseline": false,
+      "notes": "Linux model; below baseline on both axes"
+    },
+    {
+      "model": "lin_ollama_gpt-oss_20b",
+      "host": "Linux",
+      "speed_tps": 58.1,
+      "score": 62.9,
+      "runs": "6/6",
+      "comparable": true,
+      "dominates_baseline": false,
+      "notes": "Linux model; below baseline on both axes"
+    },
+    {
+      "model": "win_strata_iq3xxs",
+      "host": "Windows",
+      "speed_tps": 29.2,
+      "score": 59.0,
+      "runs": "6/6",
+      "comparable": true,
+      "dominates_baseline": false,
+      "notes": "Below baseline on both axes"
+    },
+    {
+      "model": "win_ollama_qwen3_4b",
+      "host": "Windows",
+      "speed_tps": 162.5,
+      "score": 56.7,
+      "runs": "0/6",
+      "comparable": true,
+      "dominates_baseline": false,
+      "notes": "Faster than baseline on speed (162.5 > 158.4) but much dumber (56.7 << 98.7); 0/6 runs (no successful runs)"
+    },
+    {
+      "model": "win_strata_sq10",
+      "host": "Windows",
+      "speed_tps": 17.5,
+      "score": 55.4,
+      "runs": "6/6",
+      "comparable": true,
+      "dominates_baseline": false,
+      "notes": "Below baseline on both axes"
+    }
+  ],
+  "dominators": [],
+  "closest": {
+    "on_speed": {
+      "above": {
+        "model": "win_ollama_qwen3_4b",
+        "speed_tps": 162.5,
+        "score": 56.7,
+        "tradeoff": "faster but much less smart"
+      },
+      "below": {
+        "model": "win_ollama_hermes3_8b",
+        "speed_tps": 111.8,
+        "score": 71.4,
+        "tradeoff": "slower but smarter than qwen3_4b"
+      }
+    },
+    "on_smartness": {
+      "closest": {
+        "model": "win_freetoken_gptoss20b_mxfp4",
+        "score": 82.3,
+        "gap": 16.4,
+        "tradeoff": "16.4 points behind on smarts, but slower on speed"
+      }
+    }
+  },
+  "verdict": "No model dominates win_ollama_gemma3_4b on both speed and smartness. The baseline's smarts score of 98.7 is uniquely high in the dataset. The only model faster than baseline is win_ollama_qwen3_4b at 162.5 tps, but it scores only 56.7 on smartness — 41.8 points below the baseline. No model comes within 16.4 points on smartness while matching or exceeding the baseline on speed.",
+  "caveats": [
+    "Baseline smarts score of 98.7 is anomalously high; no other model reaches even 83 smarts points",
+    "win_ollama_qwen3_4b has 0/6 runs — no successful runs recorded, making its speed figure questionable",
+    "GX10-hostable model data from separate benchmark session (2026-11-11/12) is not directly comparable: different hardware, Ollama config (CONTEXT_LENGTH=16384), different prompt sets, and no smarts scores provided",
+    "Models with 5/6 runs had one failed attempt; win_ollama_hermes3_8b, win_ollama_granite3_3_8b, win_ollama_qwen3_8b",
+    "Different models may use different prompt sets and context lengths, affecting comparability of smarts scores",
+    "The 'smarts' metric may not be fully comparable across different model families (gemma3, qwen3, llama3, etc.)"
+  ]
+}
