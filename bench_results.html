@@ -301,5 +301,50 @@ tables.forEach(tbl => {
   });
 });
 </script>
+
+<h2 id="llamacpp-flags">llama.cpp flag sweep + mermaid probe — 2026-12-07 00:03</h2>
+<div class="note" style="max-width:1000px">
+Host: Windows, RTX 5070 12 GB (12,199 MiB), i9-14900K 24c/32t, 64 GB RAM, llama.cpp build 12144 (69ee2ecc0).
+Speed rows below are <b>decode (tg) tok/s from llama-bench</b> at <code>-p 128 -n 32 -r 5</code> (mean ± sd), so they are NOT comparable to the end-to-end 220-token TPS rows above.
+</div>
+<table>
+  <thead><tr><th>Model (GGUF, on disk)</th><th>n_cpu_moe</th><th class="num">tg tok/s</th><th class="num">pp128 tok/s</th><th>Note</th></tr></thead>
+  <tbody>
+    <tr><td>gpt-oss-20b MXFP4 (11.27 GiB, 24 layers, fits)</td><td>0</td><td class="num"><b>121.4 ± 4.5</b></td><td class="num">268.0</td><td>best — no offload needed</td></tr>
+    <tr><td>gpt-oss-20b MXFP4</td><td>8</td><td class="num">76.6 ± 1.1</td><td class="num">254.5</td><td>−37% vs 0</td></tr>
+    <tr><td>gpt-oss-20b MXFP4</td><td>16</td><td class="num">47.5</td><td class="num">128.1</td><td>r=1 only</td></tr>
+    <tr><td>gpt-oss-20b MXFP4</td><td>24 (= all layers)</td><td class="num">35.8</td><td class="num">198.8</td><td>r=1 only</td></tr>
+    <tr><td>NEO-20B Q5_1 (15.73 GiB, does not fit)</td><td>0</td><td class="num">10.4 ± 0.1</td><td class="num">115.4</td><td>thrash — do not run</td></tr>
+    <tr><td>NEO-20B Q5_1</td><td>6</td><td class="num">42.6 ± 1.6</td><td class="num">78.9</td><td></td></tr>
+    <tr><td>NEO-20B Q5_1</td><td>12</td><td class="num"><b>47.9 ± 1.3</b></td><td class="num">253.9</td><td>best for this model</td></tr>
+    <tr><td>NEO-20B Q5_1</td><td>16</td><td class="num">35.7</td><td class="num">107.5</td><td>r=3</td></tr>
+    <tr><td>NEO-20B Q5_1</td><td>20</td><td class="num">32.5</td><td class="num">166.5</td><td>r=3</td></tr>
+    <tr><td>Llama-3.1-8B Lexi Q4 (dense control)</td><td>0 vs 12</td><td class="num">118.3 vs 121.6</td><td class="num">3805 vs 4296</td><td>flag inert on dense models</td></tr>
+  </tbody>
+</table>
+<div class="note" style="max-width:1000px">
+<b>-fa on vs off</b> (gpt-oss, ncmoe 16): tg 47.5 vs 44.6 (+6.5% on), pp 128.1 vs 142.3 (off faster on prefill) — keep <code>-fa on</code>.<br>
+<b>-t threads</b> (gpt-oss, ncmoe 16): tg 39.1 / 46.1 / 43.2 for 4 / 8 / 16 — 8 is the measured optimum on this 8P+16E CPU.<br>
+<b>Verdict on <code>--n-cpu-moe 30</code>:</b> rejected. Both MoE models here have 24 layers, so 30 means all experts on CPU and costs 37–65% of decode throughput versus the tuned value. Tune by sweep; the knee was 0 for the model that fits and 12 for the one that does not.
+</div>
+
+<h2 id="mermaid-probe">Mermaid fix probe — same 6 defect classes, harder inputs (2026-12-07 00:03)</h2>
+<div class="note" style="max-width:1000px">
+I could not reuse the 2026-12-05 six cases verbatim: the repo's case pages now contain the <i>repaired</i> diagrams, so the original broken inputs are gone.
+I rebuilt one broken input per defect class (unquoted parens, unbalanced brackets, unclosed subgraph, type-not-line-1, raw pipe in label, leading <code>%%</code>) and validated every fix with the real parser (mermaid@10.9.1 + jsdom, <code>validate.mjs</code>), ≤3 attempts, plus the spec rules the parser tolerates (type on line 1, no raw pipe in a label).
+So these numbers compare models <b>to each other under one protocol</b> — they are not directly comparable to the 2026-12-05 table above.
+</div>
+<table>
+  <thead><tr><th>Model</th><th>Engine</th><th class="num">Speed (tok/s)</th><th class="num">Solved</th><th class="num">Attempts mean</th></tr></thead>
+  <tbody>
+    <tr><td>gemma3:4b</td><td>Ollama</td><td class="num">157 (warm), 113 cold</td><td class="num">3 / 6</td><td class="num">2.5</td></tr>
+    <tr><td>gpt-oss-20b MXFP4</td><td>llama.cpp (ncmoe 0)</td><td class="num">~100–121 decode</td><td class="num"><b>4 / 6</b></td><td class="num"><b>1.67</b></td></tr>
+  </tbody>
+</table>
+<div class="note" style="max-width:1000px">
+<b>Answer to "does anything beat gemma3:4b":</b> not on the combined metric. gpt-oss-20b is <i>more accurate</i> on these harder cases (4/6 vs 3/6, 1.67 vs 2.5 attempts) but ~25–35% slower in decode, so it does not displace gemma3:4b as the smart+fast pick; it is the better pick when correctness matters more than latency.
+Remaining untested candidates from the local library: Ministral-3-3B, Llama-3.1-8B (speed only so far), DeepSeek-R1-Distill-14B/32B (dense, slower), flint Q4 (24 GiB, will not fit).
+</div>
+
 </body>
 </html>
