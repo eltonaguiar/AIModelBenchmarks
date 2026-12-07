@@ -76,7 +76,27 @@ against the returned code (not eyeballed).
 * `local-heavy` is now a 4B. The 30B coder lives on as `local-coder`; route code work there.
 * Arithmetic on `local-heavy` is a known weakness, not a regression: same failure via Ollama.
 
-## 5. Adjacent tooling built during this work
+## 5. Debugging battery (executed, validated by running the artifact)
+
+Nine tasks: seven Python bugs (off-by-one search index, mutable default, swallowed exception,
+integer division, LRU that does not refresh on `get`, regex that also matches closing tags,
+late-binding closures) and two GitHub Actions workflows (missing `runs-on`, `needs` naming a job
+that does not exist). The model gets the broken file plus the real failure text and must return the
+whole corrected file; the score comes from running pytest / parsing the YAML against the rule the
+runner enforces. All 9 tasks reproduce in the broken state before scoring.
+
+| model | fixed | decode |
+|---|---|---|
+| `qwen3-coder:30b-top6` | **9/9** | 87.8 tok/s |
+| 4B Q4_K_M + spec decode | 8/9 | 125.1 tok/s |
+
+The 4B's miss is the regex: it hands back the file unchanged, so `</b>` still yields `/b`. This is
+the first battery that separates the tiers — the generation battery had them within one assertion.
+
+Note the tok/s inversion: long prompt + short answer makes the 4B prefill-bound, so 125 tok/s vs
+the 30B's 88 (on the generation battery the same pair measured 121.5 vs 94.2).
+
+## 6. Adjacent tooling built during this work
 
 * `check_local_alias.py` — health probe over three backends (llama.cpp :8081 + LoRA, :8082 + alias,
   Ollama + model presence); timed every 5 min. Deliberately asserts arithmetic only on the LoRA alias.
@@ -84,3 +104,6 @@ against the returned code (not eyeballed).
   `(workflow, job, sha)` and classifies a failure as `pass` / `flaky_rerun` / `flaky_subsequent` / `failing`.
   The fail→pass-on-the-same-SHA rule is the only ground truth for flakiness; "failed once, then 10 later
   successes" is the suppression rule for noisy jobs.
+* A fix to the repo's Protected Path Guard: it failed a stale PR branch on 13–14 files main had gained
+  after the fork. Deletions now need a commit in the range that actually performed them; unattributed
+  paths are reported but not counted (`--strict` restores the old behaviour).
